@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/FSD-react-project/static/css/main.e6c13ad2.css",
+    "main.js": "/FSD-react-project/static/js/main.a147fe23.js",
+    "static/js/453.45bcc18c.chunk.js": "/FSD-react-project/static/js/453.45bcc18c.chunk.js",
+    "index.html": "/FSD-react-project/index.html",
+    "main.e6c13ad2.css.map": "/FSD-react-project/static/css/main.e6c13ad2.css.map",
+    "main.a147fe23.js.map": "/FSD-react-project/static/js/main.a147fe23.js.map",
+    "453.45bcc18c.chunk.js.map": "/FSD-react-project/static/js/453.45bcc18c.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.a147fe23.js"
+  ]
+}
