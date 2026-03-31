@@ -18,20 +18,47 @@ function App() {
   const [bookings, setBookings] = useState([]);
 
   function addBooking(movie) {
-    setBookings([...bookings, movie]);
+    const exists = bookings.find(b => b.id === movie.id);
+    if (movie.action === "remove") {
+      if (!exists || exists.quantity === 0) return;
+      if (exists.quantity === 1) {
+        setBookings(bookings.filter(b => b.id !== movie.id));
+      } else {
+        setBookings(bookings.map(b =>
+          b.id === movie.id ? { ...b, quantity: b.quantity - 1 } : b
+        ));
+      }
+    } else {
+      if (exists) {
+        if (exists.quantity >= 10) return;
+        setBookings(bookings.map(b =>
+          b.id === movie.id ? { ...b, quantity: b.quantity + 1 } : b
+        ));
+      } else {
+        setBookings([...bookings, { ...movie, quantity: 1 }]);
+      }
+    }
   }
 
-  function removeBooking(index) {
-    const updated = bookings.filter((_, i) => i !== index);
-    setBookings(updated);
+  function removeBooking(id) {
+    const exists = bookings.find(b => b.id === id);
+    if (exists.quantity > 1) {
+      setBookings(bookings.map(b =>
+        b.id === id ? { ...b, quantity: b.quantity - 1 } : b
+      ));
+    } else {
+      setBookings(bookings.filter(b => b.id !== id));
+    }
   }
+
+  const totalTickets = bookings.reduce((sum, b) => sum + b.quantity, 0);
 
   return (
     <div style={{ background: "#0f0f0f", minHeight: "100vh", fontFamily: "Arial, sans-serif" }}>
-      <Header totalTickets={bookings.length} />
+      <Header totalTickets={totalTickets} />
       <div style={{ display: "flex", gap: "20px", padding: "20px", maxWidth: "1200px", margin: "0 auto" }}>
         <div style={{ flex: 3 }}>
-          <MovieList movies={movies} addBooking={addBooking} />
+          <MovieList movies={movies} addBooking={addBooking} bookings={bookings} />
         </div>
         <div style={{ flex: 1 }}>
           <BookingCart bookings={bookings} removeBooking={removeBooking} />
